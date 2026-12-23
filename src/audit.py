@@ -1,7 +1,8 @@
 """Compute the evidence behind the cost assumption and cleaning rules."""
 
-from src.preprocess import ROOT, CATEGORIES, NUMBERS
 import numpy as np
+
+from src.preprocess import CATEGORIES, NUMBERS, ROOT
 
 
 def report(raw, df):
@@ -37,7 +38,7 @@ def report(raw, df):
             values = values.str.split(",").explode()
         unique = sorted(values.str.strip().unique())
         lines.append(
-            f"**{col}** {', '.join(unique)}. Edge spaces {values.ne(values.str.strip()).sum()} (includes spaces after commas). Case variants {len(unique) - len(set(v.lower() for v in unique))}."
+            f"**{col}** {', '.join(unique)}. Edge spaces {values.ne(values.str.strip()).sum()} (includes spaces after commas). Case variants {len(unique) - len({v.lower() for v in unique})}."
         )
     num = raw.select_dtypes("number")
     stats = num.describe().T

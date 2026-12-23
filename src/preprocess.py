@@ -1,6 +1,7 @@
 """Read the three original files and preserve missing observations."""
 
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -65,8 +66,8 @@ def read_processed():
 
 
 if __name__ == "__main__":
-    from src.features import create_features
     from src.audit import report
+    from src.features import create_features
 
     raw = load_data()
     cleaned = clean_data(raw)
