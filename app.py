@@ -8,6 +8,7 @@ from src.analytics import channels, compare, filter_rows, insights
 from src.features import CHANNELS, FLAGS
 from src.predict import load_models, predict_campaign
 from src.preprocess import CATEGORIES, DATA, NUMBERS, read_processed
+from ui import COLORS, SCALE, grid, identity, metrics, plot, styling
 
 st.set_page_config(
     page_title="Campaign Intelligence", page_icon=":material/monitoring:", layout="wide"
@@ -19,7 +20,7 @@ PAGES = [
     "Model performance",
     "Business insights",
 ]
-COLORS = ["#45D5BD", "#77ABFF", "#F7BB74", "#C6A0FF", "#EF8897", "#77CDE8"]
+styling()
 
 
 @st.cache_data(show_spinner="Reading campaigns…")
@@ -66,23 +67,6 @@ def get_history():
     return df
 
 
-def metrics(values):
-    for column, (label, value) in zip(st.columns(len(values)), values.items()):
-        column.metric(label, value, border=True)
-
-
-def plot(fig, title, height=295):
-    """Use shared chart spacing and readable monetary units."""
-    st.markdown(f"**{title}**")
-    fig.update_layout(
-        height=height,
-        margin={"l": 4, "r": 12, "t": 12, "b": 8},
-        legend={"orientation": "h", "title": None, "y": -0.22},
-        colorway=COLORS,
-    )
-    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False}, alt=title)
-
-
 def overview(df):
     st.caption(
         f"{df.Date.min():%d %b %Y} – {df.Date.max():%d %b %Y}   ·   All brands   ·   Monetary units"
@@ -102,7 +86,7 @@ def overview(df):
         df.groupby([df.Date.dt.to_period("M"), "Brand"]).Revenue.sum().reset_index()
     )
     monthly["Month"] = monthly.Date.astype(str)
-    with left.container(border=True):
+    with left:
         trend = px.line(
             monthly,
             x="Month",
@@ -114,7 +98,7 @@ def overview(df):
         trend.update_xaxes(title=None, tickformat="%b %y")
         trend.update_yaxes(title=None)
         plot(trend, "Monthly revenue by brand · partial June")
-    with right.container(border=True):
+    with right:
         counts = df.Campaign_Type.fillna("Unknown").value_counts().reset_index()
         fig = px.pie(
             counts,
@@ -129,7 +113,26 @@ def overview(df):
     st.table(
         compare(df, "Brand")[
             ["campaigns", "observed", "mean_revenue", "median_roi", "profit_rate"]
-        ].round(3),
+        ]
+        .round(3)
+        .rename(
+            columns={
+                "campaigns": "Campaigns",
+                "observed": "Observed",
+                "mean_revenue": "Mean revenue",
+                "median_roi": "Median ROI",
+                "profit_rate": "Profit rate",
+            }
+        )
+        .style.format(
+            {
+                "Campaigns": "{:,.0f}",
+                "Observed": "{:,.0f}",
+                "Mean revenue": "{:,.3f}",
+                "Median ROI": "{:.3f}",
+                "Profit rate": "{:.3f}",
+            }
+        ),
         alt="Observed revenue, ROI and profitable share by brand",
     )
     st.caption(
@@ -176,7 +179,7 @@ def analytics(df):
                 "Revenue distribution",
             )
         st.markdown("**Highest revenue**")
-        st.dataframe(
+        grid(
             data.nlargest(10, "Revenue").dropna(subset=["Revenue"])[
                 ["Campaign_ID", "Brand", "Revenue"]
             ]
@@ -192,7 +195,7 @@ def analytics(df):
             "Revenue associated with each channel",
         )
         st.markdown("**Lowest revenue**")
-        st.dataframe(
+        grid(
             data.nsmallest(10, "Revenue").dropna(subset=["Revenue"])[
                 ["Campaign_ID", "Brand", "Revenue"]
             ]
@@ -203,9 +206,9 @@ def analytics(df):
     for key in ["Brand", "Campaign_Type", "Channel"]:
         st.markdown("**" + key.replace("_", " ") + "**")
         table = channels(data) if key == "Channel" else compare(data, key)
-        st.dataframe(table.round(3))
+        grid(table.round(3))
     st.subheader("Filtered campaigns")
-    st.dataframe(
+    grid(
         data[
             [
                 "Campaign_ID",
@@ -227,8 +230,9 @@ def predictor(models):
     st.caption(
         "Scenario analysis after funnel activity · Acquisition cost is per conversion · All amounts in monetary units"
     )
-    example = st.button("Load realistic example", icon=":material/science:")
-    reset = st.button("Reset", icon=":material/restart_alt:")
+    with st.container(horizontal=True):
+        example = st.button("Load realistic example", icon=":material/science:")
+        reset = st.button("Reset", icon=":material/restart_alt:")
     if example or reset:
         for key, choices in info["choices"].items():
             st.session_state[key] = choices[-1] if example else choices[0]
@@ -313,11 +317,9 @@ def performance(info):
         st.caption(
             f"Development {item['development']:,}   /   Test {item['holdout']:,}   /   Validation metric {metric}"
         )
-        st.dataframe(
-            pd.DataFrame(item["cv"]).drop(columns="params").round(5), hide_index=True
-        )
+        grid(pd.DataFrame(item["cv"]).drop(columns="params").round(5), hide_index=True)
         values = {k: f"{v:,.4f}" for k, v in scores.items() if isinstance(v, float)}
-        st.dataframe(pd.DataFrame([values]), hide_index=True)
+        grid(pd.DataFrame([values]), hide_index=True)
         if key == "profit":
             st.write("Class counts", item["classes"])
             matrix = px.imshow(
@@ -326,7 +328,7 @@ def performance(info):
                 y=["Loss or flat", "Profit"],
                 text_auto=True,
                 labels={"x": "Predicted", "y": "Actual"},
-                color_continuous_scale="Teal",
+                color_continuous_scale=SCALE,
             )
             plot(matrix, "Confusion matrix")
         if key == "revenue":
@@ -339,7 +341,7 @@ def performance(info):
             st.caption(
                 "Tree importance or signed linear coefficients after preprocessing. Associations cannot establish cause."
             )
-            st.bar_chart(pd.Series(item["effects"]), horizontal=True)
+            st.bar_chart(pd.Series(item["effects"]), horizontal=True, color="#D4D4D8")
     st.info(
         "Revenue per conversion varies. Compare minority recall with accuracy. The 0.95 GUVI targets apply to revenue and profit. Direct ROI is a separate benchmark."
     )
@@ -347,11 +349,14 @@ def performance(info):
 
 def main():
     with st.sidebar:
-        st.title("Campaign Intelligence")
-        st.caption("Multi-Brand Marketing Performance and Prediction")
+        identity()
         page = st.radio("Workspace", PAGES)
-        st.divider()
-        st.caption("GUVI  /  Data Science  •  SELVASIVA S")
+        st.html(
+            '<div class="credit">SELVASIVA S<small>GUVI &nbsp; / &nbsp; Data Science</small></div>'
+        )
+    st.html(
+        f'<div class="section-index">Workspace <span>/</span> 0{PAGES.index(page) + 1}</div>'
+    )
     st.title(page)
     if page == PAGES[2]:
         predictor(artifacts())
@@ -364,8 +369,9 @@ def main():
         elif page == PAGES[1]:
             analytics(df)
         else:
-            for message in insights(df):
-                with st.container(border=True):
+            for i, message in enumerate(insights(df), 1):
+                with st.container(border=True, key=f"finding-{i}"):
+                    st.html(f'<div class="finding-index">{i:02}</div>')
                     st.write(message)
             st.caption(
                 "Compare observed groups with small randomized tests before reallocating budget."

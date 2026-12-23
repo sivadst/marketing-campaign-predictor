@@ -1,16 +1,37 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
 [theme]
 base = "dark"
-primaryColor = "#39D5C3"
-backgroundColor = "#0C1524"
-secondaryBackgroundColor = "#15243B"
-textColor = "#ECF3FA"
-borderColor = "#28405A"
-baseRadius = "small"
-chartCategoricalColors = ["#43D5C0", "#6FA6FF", "#F5BB6C", "#C397F8", "#F48599", "#85D4EF"]
+font = "Inter, sans-serif"
+headingFont = "Inter, sans-serif"
+primaryColor = "#FAFAFA"
+backgroundColor = "#0A0A0B"
+secondaryBackgroundColor = "#202023"
+textColor = "#FAFAFA"
+borderColor = "#343438"
+dataframeBorderColor = "#343438"
+dataframeHeaderBackgroundColor = "#202023"
+dataframeHeaderTextColor = "#D4D4D8"
+showSidebarBorder = true
+baseRadius = "6px"
+buttonRadius = "6px"
+paddingTop = "3.5rem"
+chartCategoricalColors = ["#FAFAFA", "#ACACB6", "#797983", "#D4D4D8", "#90909A", "#55555F"]
+chartSequentialColors = ["#343438", "#49494F", "#606068", "#76767F", "#90909A", "#A1A1AA", "#BFBFC6", "#D4D4D8", "#E4E4E7", "#FAFAFA"]
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/inter.woff2"
+weight = "100 900"
+style = "normal"
 
 [theme.sidebar]
-backgroundColor = "#101E31"
-secondaryBackgroundColor = "#203753"
+backgroundColor = "#151517"
+secondaryBackgroundColor = "#202023"
 
 [browser]
 gatherUsageStats = false
