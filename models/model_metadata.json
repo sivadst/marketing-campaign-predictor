@@ -1,0 +1,400 @@
+{
+  "features": [
+    "Brand",
+    "Campaign_Type",
+    "Target_Audience",
+    "Language",
+    "Customer_Segment",
+    "Duration",
+    "Impressions",
+    "Clicks",
+    "Leads",
+    "Conversions",
+    "Acquisition_Cost",
+    "Engagement_Score",
+    "Via_Email",
+    "Via_Facebook",
+    "Via_Google",
+    "Via_Instagram",
+    "Via_WhatsApp",
+    "Via_YouTube",
+    "Channel_missing",
+    "Cost_inverse"
+  ],
+  "python": "3.11.9",
+  "versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "scipy": "1.17.1",
+    "streamlit": "1.69.0",
+    "plotly": "7.2.0"
+  },
+  "choices": {
+    "Brand": [
+      "Nykaa",
+      "Purplle",
+      "Tira"
+    ],
+    "Campaign_Type": [
+      "Email",
+      "Influencer",
+      "Paid Ads",
+      "SEO",
+      "Social Media"
+    ],
+    "Target_Audience": [
+      "College Students",
+      "Premium Shoppers",
+      "Tier 2 City Customers",
+      "Working Women",
+      "Youth"
+    ],
+    "Language": [
+      "Bengali",
+      "English",
+      "Hindi",
+      "Tamil"
+    ],
+    "Customer_Segment": [
+      "College Students",
+      "Premium Shoppers",
+      "Tier 2 City Customers",
+      "Working Women",
+      "Youth"
+    ]
+  },
+  "ranges": {
+    "Duration": [
+      5.0,
+      17.0,
+      30.0
+    ],
+    "Impressions": [
+      10001.0,
+      54992.0,
+      100000.0
+    ],
+    "Clicks": [
+      202.0,
+      3903.5,
+      14888.0
+    ],
+    "Leads": [
+      48.0,
+      1472.0,
+      8876.0
+    ],
+    "Conversions": [
+      17.0,
+      775.0,
+      6686.0
+    ],
+    "Acquisition_Cost": [
+      8.18,
+      209.04,
+      15473.16
+    ],
+    "Engagement_Score": [
+      2.56,
+      13.58,
+      30.99
+    ]
+  },
+  "revenue": {
+    "selected": "RandomForestRegressor",
+    "cv": [
+      {
+        "model": "DummyRegressor",
+        "train": 0.0,
+        "validation": -1.0821116762723312e-05,
+        "std": 7.65448795259546e-06,
+        "params": {}
+      },
+      {
+        "model": "LinearRegression",
+        "train": 0.7410443106651582,
+        "validation": 0.740745714431143,
+        "std": 0.0020391092428338007,
+        "params": {}
+      },
+      {
+        "model": "DecisionTreeRegressor",
+        "train": 0.7761491290473747,
+        "validation": 0.7502588735527685,
+        "std": 0.0012072098796307147,
+        "params": {
+          "model__max_depth": 10
+        }
+      },
+      {
+        "model": "RandomForestRegressor",
+        "train": 0.7920742995918565,
+        "validation": 0.7632332979878139,
+        "std": 0.001980722523774972,
+        "params": {
+          "model__max_depth": 12
+        }
+      }
+    ],
+    "test": {
+      "MAE": 157623.01599629273,
+      "MSE": 56484878308.788605,
+      "RMSE": 237665.47563495336,
+      "R2": 0.7665220526187199,
+      "negative_predictions": 0
+    },
+    "development": 126703,
+    "holdout": 31658,
+    "calibration": [
+      {
+        "actual": 51184.130132659506,
+        "estimate": 50573.90195654758
+      },
+      {
+        "actual": 90852.10360075806,
+        "estimate": 90832.71504924257
+      },
+      {
+        "actual": 124794.80164245104,
+        "estimate": 126171.52140475312
+      },
+      {
+        "actual": 154987.21730890713,
+        "estimate": 152878.9887528481
+      },
+      {
+        "actual": 188015.61149715728,
+        "estimate": 185995.0641015046
+      },
+      {
+        "actual": 216895.88818698673,
+        "estimate": 217466.30694127106
+      },
+      {
+        "actual": 252771.02718078383,
+        "estimate": 251956.63393439652
+      },
+      {
+        "actual": 289907.2280480101,
+        "estimate": 289656.5066490785
+      },
+      {
+        "actual": 328764.9557801642,
+        "estimate": 329581.68311540846
+      },
+      {
+        "actual": 370185.60202147823,
+        "estimate": 370270.7263733807
+      },
+      {
+        "actual": 411475.6405559065,
+        "estimate": 419750.83285138063
+      },
+      {
+        "actual": 463879.2987997473,
+        "estimate": 461549.5078275445
+      },
+      {
+        "actual": 522400.28111181303,
+        "estimate": 517274.91840134206
+      },
+      {
+        "actual": 599491.2351453856,
+        "estimate": 585461.1999976984
+      },
+      {
+        "actual": 674010.0688566014,
+        "estimate": 665140.6727208884
+      },
+      {
+        "actual": 756340.0277953254,
+        "estimate": 753712.3102824999
+      },
+      {
+        "actual": 874242.145293746,
+        "estimate": 867144.1045166394
+      },
+      {
+        "actual": 1008675.8521794062,
+        "estimate": 1019759.7886935095
+      },
+      {
+        "actual": 1245436.164876816,
+        "estimate": 1244327.5430146086
+      },
+      {
+        "actual": 1761944.3910296904,
+        "estimate": 1761387.9348998428
+      }
+    ],
+    "effects": {
+      "numbers__Conversions": 0.7400211075168374,
+      "numbers__Leads": 0.1869674351103471,
+      "numbers__Clicks": 0.031743442335648575,
+      "numbers__Acquisition_Cost": 0.009624452535255002,
+      "numbers__Cost_inverse": 0.009316904822386682,
+      "numbers__Engagement_Score": 0.006694926367689309,
+      "numbers__missingindicator_Conversions": 0.003875145966999693,
+      "numbers__Impressions": 0.003349210809252055
+    }
+  },
+  "profit": {
+    "selected": "RandomForestClassifier",
+    "cv": [
+      {
+        "model": "DummyClassifier",
+        "train": 0.760812896129566,
+        "validation": 0.7608128961022951,
+        "std": 2.9490989213288297e-06,
+        "params": {}
+      },
+      {
+        "model": "LogisticRegression",
+        "train": 0.9117706031858832,
+        "validation": 0.9113957118516703,
+        "std": 0.0003547026910753177,
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": null
+        }
+      },
+      {
+        "model": "DecisionTreeClassifier",
+        "train": 0.9128865468288687,
+        "validation": 0.9119362452473753,
+        "std": 0.0005696245757351437,
+        "params": {
+          "model__max_depth": 5
+        }
+      },
+      {
+        "model": "RandomForestClassifier",
+        "train": 0.9151010006485941,
+        "validation": 0.912311135203348,
+        "std": 0.0003673800321941706,
+        "params": {
+          "model__max_depth": 7
+        }
+      }
+    ],
+    "test": {
+      "accuracy": 0.9089102005231038,
+      "precision": 0.9213285946206836,
+      "recall": 0.962460466608608,
+      "F1": 0.9414454806312769,
+      "balanced": 0.8505069903763367,
+      "minority_recall": 0.7385535141440653,
+      "matrix": [
+        [
+          5065,
+          1793
+        ],
+        [
+          819,
+          20998
+        ]
+      ],
+      "report": {
+        "0": {
+          "precision": 0.8608089734874235,
+          "recall": 0.7385535141440653,
+          "f1-score": 0.7950086328676816,
+          "support": 6858.0
+        },
+        "1": {
+          "precision": 0.9213285946206836,
+          "recall": 0.962460466608608,
+          "f1-score": 0.9414454806312769,
+          "support": 21817.0
+        },
+        "accuracy": 0.9089102005231038,
+        "macro avg": {
+          "precision": 0.8910687840540535,
+          "recall": 0.8505069903763367,
+          "f1-score": 0.8682270567494792,
+          "support": 28675.0
+        },
+        "weighted avg": {
+          "precision": 0.906854538413817,
+          "recall": 0.9089102005231038,
+          "f1-score": 0.9064231998304839,
+          "support": 28675.0
+        }
+      }
+    },
+    "development": 114701,
+    "holdout": 28675,
+    "classes": {
+      "1": 109083,
+      "0": 34293
+    },
+    "effects": {
+      "numbers__Acquisition_Cost": 0.538086714731814,
+      "numbers__Cost_inverse": 0.3968234181190271,
+      "numbers__Conversions": 0.040692768490936684,
+      "numbers__Leads": 0.01661651860400164,
+      "numbers__Engagement_Score": 0.0015832589813383434,
+      "numbers__Clicks": 0.0014483280918242108,
+      "numbers__Impressions": 0.0013817986628294771,
+      "numbers__Duration": 0.0008456540150266602
+    }
+  },
+  "roi": {
+    "selected": "LinearRegression",
+    "cv": [
+      {
+        "model": "DummyRegressor",
+        "train": 0.0,
+        "validation": -7.457919339426411e-06,
+        "std": 5.274648354888108e-06,
+        "params": {}
+      },
+      {
+        "model": "LinearRegression",
+        "train": 0.8192833822425815,
+        "validation": 0.818792671996149,
+        "std": 0.0023635079787190454,
+        "params": {}
+      },
+      {
+        "model": "DecisionTreeRegressor",
+        "train": 0.8194050284899767,
+        "validation": 0.8140012353065261,
+        "std": 0.002953985817670598,
+        "params": {
+          "model__max_depth": 5
+        }
+      },
+      {
+        "model": "RandomForestRegressor",
+        "train": 0.8269388764314863,
+        "validation": 0.8149776435959836,
+        "std": 0.0033523629922912715,
+        "params": {
+          "model__max_depth": 7
+        }
+      }
+    ],
+    "test": {
+      "MAE": 1.1186979739941065,
+      "MSE": 3.6441397224712424,
+      "RMSE": 1.9089629966217896,
+      "R2": 0.819519374749828,
+      "negative_predictions": 5967
+    },
+    "development": 114701,
+    "holdout": 28675,
+    "effects": {
+      "numbers__Cost_inverse": 4.0773927677234925,
+      "text__Target_Audience_Unknown": 0.0586898213580812,
+      "text__Target_Audience_College Students": -0.033562430589763916,
+      "numbers__Clicks": -0.025484999922448907,
+      "text__Language_Unknown": -0.019298068001986544,
+      "text__Campaign_Type_Paid Ads": 0.018037401969645008,
+      "text__Campaign_Type_Social Media": -0.01405593316998166,
+      "numbers__Engagement_Score": 0.013934266778551311
+    }
+  }
+}

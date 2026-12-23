@@ -1,0 +1,37 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+font = "Inter, sans-serif"
+headingFont = "Inter, sans-serif"
+primaryColor = "#FAFAFA"
+backgroundColor = "#0A0A0B"
+secondaryBackgroundColor = "#202023"
+textColor = "#FAFAFA"
+borderColor = "#343438"
+dataframeBorderColor = "#343438"
+dataframeHeaderBackgroundColor = "#202023"
+dataframeHeaderTextColor = "#D4D4D8"
+showSidebarBorder = true
+baseRadius = "6px"
+buttonRadius = "6px"
+paddingTop = "3.5rem"
+chartCategoricalColors = ["#FAFAFA", "#ACACB6", "#797983", "#D4D4D8", "#90909A", "#55555F"]
+chartSequentialColors = ["#343438", "#49494F", "#606068", "#76767F", "#90909A", "#A1A1AA", "#BFBFC6", "#D4D4D8", "#E4E4E7", "#FAFAFA"]
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/inter.woff2"
+weight = "100 900"
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#151517"
+secondaryBackgroundColor = "#202023"
+
+[browser]
+gatherUsageStats = false
