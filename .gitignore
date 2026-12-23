@@ -1,0 +1,14 @@
+.venv*/
+.agent-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+data/raw/
+data/processed/
+*.zip
+*.log
+.env
+*.tmp
+work/
